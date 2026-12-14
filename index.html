@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpinSpread — TikTok &amp; UGC growth for apps in Japan</title>
+<meta name="description" content="SpinSpread is a Tokyo-based growth studio that helps consumer apps win in Japan with native TikTok creators, Japan-first creative and managed UGC ambassador programs. Operated by lemmy Inc.">
+<meta name="theme-color" content="#0f1115">
+<link rel="canonical" href="https://spinspread.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SpinSpread">
+<meta property="og:title" content="SpinSpread — Make your app spread in Japan">
+<meta property="og:description" content="TikTok and UGC growth for consumer apps entering Japan. Native creators, Japan-first creative, ambassador programs that keep producing. Operated by lemmy Inc., Tokyo.">
+<meta property="og:url" content="https://spinspread.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SpinSpread — Make your app spread in Japan">
+<meta name="twitter:description" content="TikTok and UGC growth for consumer apps entering Japan. Operated by lemmy Inc., Tokyo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1115'/%3E%3Cg fill='none' stroke='%23ff5a36' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 32c0-9 6-16 14-16'/%3E%3Cpath d='M32 32c9 0 16 6 16 14'/%3E%3Cpath d='M32 32c0 9-6 16-14 16'/%3E%3Cpath d='M32 32c-9 0-16-6-16-14'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ff5a36'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#fbfaf7;
+    --ink:#12141a;
+    --ink-soft:#3b3f4a;
+    --muted:#6b707c;
+    --line:#e4e1da;
+    --accent:#ff4d2e;
+    --accent-ink:#c7331a;
+    --dark:#0f1115;
+    --dark-2:#161922;
+    --radius:18px;
+    --max:1160px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  img,svg{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;line-height:1.12;letter-spacing:-.025em;font-weight:650}
+  p{margin:0}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+
+  /* ---------- header ---------- */
+  header.site{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.86);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid transparent;transition:border-color .25s ease,background .25s ease}
+  header.site.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.03em;font-size:19px}
+  .brand .mark{width:28px;height:28px;display:block;flex:none}
+  .brand .mark path,.brand .mark circle{transition:transform .6s ease}
+  .brand:hover .mark{animation:spin 2.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:15px}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .2s ease}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;padding:11px 20px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;white-space:nowrap}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(18,20,26,.22)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,77,46,.32)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:#c9c5bb;background:#fff}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:38px;align-items:center;justify-content:center;cursor:pointer}
+  .menu-btn span{display:block;width:18px;height:1.6px;background:var(--ink);position:relative}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:var(--ink)}
+  .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:78px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:650;color:var(--accent-ink);margin-bottom:22px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,77,46,.12)}
+  h1.hero-title{font-size:clamp(38px,5.4vw,70px);letter-spacing:-.038em;font-weight:680}
+  h1.hero-title em{font-style:normal;position:relative;white-space:nowrap}
+  h1.hero-title em::after{content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.32em;background:rgba(255,77,46,.16);z-index:-1;border-radius:3px}
+  .hero-sub{margin-top:24px;font-size:clamp(17px,1.5vw,19.5px);color:var(--ink-soft);max-width:33em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .tick{width:15px;height:15px;flex:none;color:var(--accent)}
+
+  /* hero visual */
+  .visual{position:relative;aspect-ratio:1/1;max-width:520px;justify-self:end;width:100%}
+  .visual .rings{position:absolute;inset:0;display:grid;place-items:center}
+  .visual svg{width:100%;height:100%;overflow:visible}
+  .ring-rotate{transform-origin:50% 50%;animation:spin 60s linear infinite}
+  .ring-rotate.rev{animation-direction:reverse;animation-duration:90s}
+  @media (prefers-reduced-motion: reduce){.ring-rotate,.brand:hover .mark{animation:none}}
+  .visual .card-float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:0 14px 34px rgba(18,20,26,.09);font-size:13px;line-height:1.35}
+  .card-float strong{display:block;font-size:13.5px;letter-spacing:-.01em}
+  .card-float small{color:var(--muted);font-size:11.5px;letter-spacing:.02em;text-transform:uppercase}
+  .cf-1{left:-6%;top:14%}
+  .cf-2{right:-4%;bottom:20%}
+  .cf-3{left:6%;bottom:6%;display:flex;align-items:center;gap:9px}
+  .avatars{display:flex}
+  .avatars i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-7px;display:block}
+  .avatars i:first-child{margin-left:0}
+  .a1{background:linear-gradient(135deg,#ffb199,#ff4d2e)}
+  .a2{background:linear-gradient(135deg,#a5b4fc,#4f46e5)}
+  .a3{background:linear-gradient(135deg,#fde68a,#f59e0b)}
+  .a4{background:linear-gradient(135deg,#99f6e4,#0d9488)}
+
+  /* ---------- strips ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .strip-in{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:20px 0;flex-wrap:wrap}
+  .strip p{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .platforms{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft);font-weight:600}
+  .platforms span{padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:44rem}
+  .kicker{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);font-weight:650;margin-bottom:14px}
+  h2{font-size:clamp(28px,3.4vw,44px)}
+  .lede{margin-top:18px;font-size:17.5px;color:var(--ink-soft);max-width:40em}
+
+  .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s ease,box-shadow .25s ease}
+  .why-card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(18,20,26,.07)}
+  .why-card .num{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin-bottom:16px}
+  .why-card h3{font-size:20px;margin-bottom:10px}
+  .why-card p{color:var(--ink-soft);font-size:15.5px}
+
+  .services{background:var(--dark);color:#eef0f4;border-radius:0}
+  .services .kicker{color:#ff8a70}
+  .services h2{color:#fff}
+  .services .lede{color:#a9afbd}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#262a35;border:1px solid #262a35;border-radius:var(--radius);overflow:hidden;margin-top:48px}
+  .svc{background:var(--dark);padding:34px 30px;transition:background .25s ease}
+  .svc:hover{background:var(--dark-2)}
+  .svc .ico{width:38px;height:38px;border-radius:11px;background:rgba(255,77,46,.12);display:grid;place-items:center;margin-bottom:18px;color:#ff8a70}
+  .svc h3{font-size:19px;color:#fff;margin-bottom:9px;letter-spacing:-.015em}
+  .svc p{color:#a9afbd;font-size:15.5px}
+  .svc .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:7px}
+  .svc .tags span{font-size:12px;color:#cfd4de;border:1px solid #333846;border-radius:999px;padding:4px 10px}
+
+  /* how */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px;counter-reset:s}
+  .step{position:relative;padding-top:26px;border-top:1px solid var(--line)}
+  .step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .step .n{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .step h3{font-size:18.5px;margin:8px 0 9px}
+  .step p{font-size:15px;color:var(--ink-soft)}
+  .step .when{display:inline-block;margin-top:12px;font-size:12.5px;color:var(--accent-ink);background:rgba(255,77,46,.08);border-radius:999px;padding:4px 11px;font-weight:600}
+
+  /* deliverables */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:15px}
+  .check-list li{display:flex;gap:12px;font-size:16px;color:var(--ink-soft)}
+  .check-list svg{flex:none;margin-top:3px;color:var(--accent)}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .panel h3{font-size:19px;margin-bottom:8px}
+  .panel p{font-size:15.5px;color:var(--ink-soft)}
+  .panel .kv{display:grid;gap:14px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+  .kv div{display:flex;justify-content:space-between;gap:18px;font-size:14.5px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0;font-weight:600;text-align:right}
+
+  /* about */
+  .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+  .portrait{aspect-ratio:4/3;border-radius:var(--radius);background:
+      radial-gradient(circle at 30% 20%,rgba(255,77,46,.14),transparent 60%),
+      radial-gradient(circle at 80% 80%,rgba(79,70,229,.12),transparent 55%),
+      #f3f1ec;border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+  .portrait .big-mark{width:46%;color:var(--ink);opacity:.9}
+  .portrait .label{position:absolute;left:22px;bottom:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:650}
+
+  /* faq */
+  .faq{margin-top:44px;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;font-weight:620;font-size:17.5px;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .plus{flex:none;width:22px;height:22px;position:relative;margin-top:2px}
+  details summary .plus::before,details summary .plus::after{content:"";position:absolute;background:var(--ink);border-radius:2px;transition:transform .25s ease}
+  details summary .plus::before{left:0;top:10px;width:22px;height:1.7px}
+  details summary .plus::after{left:10px;top:0;width:1.7px;height:22px}
+  details[open] summary .plus::after{transform:scaleY(0)}
+  details p{margin-top:14px;color:var(--ink-soft);font-size:15.5px;max-width:52em}
+
+  /* contact */
+  .contact{background:var(--dark);color:#fff;border-radius:0}
+  .contact-in{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .contact h2{color:#fff;font-size:clamp(30px,4vw,50px)}
+  .contact p{color:#a9afbd;margin-top:18px;font-size:17px;max-width:32em}
+  .contact-card{background:#161922;border:1px solid #262a35;border-radius:var(--radius);padding:30px}
+  .contact-card h3{font-size:15px;color:#cfd4de;font-weight:650;letter-spacing:.02em;margin-bottom:6px}
+  .mail{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;padding:14px 0;border-bottom:1px solid #232733;color:#fff;font-weight:600;font-size:15.5px;transition:color .2s ease}
+  .mail:last-of-type{border-bottom:0}
+  .mail:hover{color:#ff8a70}
+  .mail svg{flex:none;opacity:.55}
+  .contact-card .note{font-size:13px;color:#7d8493;margin-top:16px}
+  .contact-card .btn{margin-top:22px;width:100%}
+
+  footer{padding:44px 0;background:var(--paper)}
+  .foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+  .foot .brand{font-size:17px}
+  .foot small{display:block;color:var(--muted);font-size:13px;line-height:1.8;margin-top:8px}
+  .foot .links{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .foot .links a{text-decoration:none}
+  .foot .links a:hover{color:var(--ink)}
+
+  [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  [data-reveal].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){[data-reveal]{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .visual{justify-self:start;max-width:420px;order:2}
+    .cards-3{grid-template-columns:1fr;gap:16px}
+    .svc-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .split,.about-grid,.contact-in{grid-template-columns:1fr;gap:36px}
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 22px}
+    .nav-links.open a{padding:12px 0;width:100%;border-bottom:1px solid var(--line);font-size:16px}
+    .nav-links.open .btn{margin-top:16px;width:100%;border-bottom:0}
+    .menu-btn{display:flex}
+    .nav .btn.nav-cta{display:none}
+    section{padding:72px 0}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .steps{grid-template-columns:1fr;gap:22px}
+    .hero{padding-top:48px}
+    .cf-1,.cf-2{display:none}
+    .strip-in{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="SpinSpread home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#ff4d2e" stroke-width="5" stroke-linecap="round">
+        <path d="M32 32c0-9 6-16 14-16"/><path d="M32 32c9 0 16 6 16 14"/>
+        <path d="M32 32c0 9-6 16-14 16"/><path d="M32 32c-9 0-16-6-16-14"/>
+        <circle cx="32" cy="32" r="6" fill="#ff4d2e" stroke="none"/>
+      </svg>
+      SpinSpread
+    </a>
+    <nav class="nav-links" id="navlinks" aria-label="Primary">
+      <a href="#why">Why Japan</a>
+      <a href="#services">What we do</a>
+      <a href="#how">How we work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="mailto:ikuta.ysk@lemmyinc.com?subject=SpinSpread%20%E2%80%94%20intro%20call">Book an intro call</a>
+    <button class="menu-btn" id="menubtn" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Japan growth studio · Tokyo</div>
+        <h1 class="hero-title">Make your app <em>spread</em> in Japan.</h1>
+        <p class="hero-sub">SpinSpread builds TikTok and UGC growth engines for consumer apps entering Japan — native creators, Japan-first creative, and ambassador programs that keep producing long after launch week.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="mailto:ikuta.ysk@lemmyinc.com?subject=SpinSpread%20%E2%80%94%20intro%20call&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20growing%20our%20app%20in%20Japan.%0A%0AApp%3A%20%0AJapan%20status%3A%20%0ACurrent%20goal%3A%20">Book an intro call</a>
+          <a class="btn btn-ghost" href="#how">How we work</a>
+        </div>
+        <div class="hero-meta">
+          <span><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>English &amp; Japanese</span>
+          <span><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Creators sourced and managed in Japan</span>
+          <span><svg class="tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Operated by lemmy Inc.</span>
+        </div>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="rings">
+          <svg viewBox="0 0 400 400" fill="none">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff4d2e"/><stop offset="1" stop-color="#ffb199"/>
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="196" stroke="#e4e1da" stroke-width="1"/>
+            <circle cx="200" cy="200" r="150" stroke="#e4e1da" stroke-width="1"/>
+            <circle cx="200" cy="200" r="104" stroke="#e4e1da" stroke-width="1"/>
+            <g class="ring-rotate">
+              <path d="M200 200 m0 -150 a150 150 0 0 1 106 44" stroke="url(#g1)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="306" cy="244" r="7" fill="#ff4d2e"/>
+            </g>
+            <g class="ring-rotate rev">
+              <path d="M200 200 m0 -104 a104 104 0 0 0 -74 31" stroke="#12141a" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="126" cy="231" r="5" fill="#12141a"/>
+              <path d="M200 200 m0 -196 a196 196 0 0 1 60 9" stroke="#12141a" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
+            </g>
+            <g fill="#12141a">
+              <circle cx="200" cy="96" r="3" opacity=".25"/><circle cx="304" cy="200" r="3" opacity=".25"/>
+              <circle cx="200" cy="304" r="3" opacity=".25"/><circle cx="96" cy="200" r="3" opacity=".25"/>
+            </g>
+            <circle cx="200" cy="200" r="46" fill="#12141a"/>
+            <g stroke="#ff4d2e" stroke-width="4" stroke-linecap="round" fill="none">
+              <path d="M200 200c0-8 5-14 12-14"/><path d="M200 200c8 0 14 5 14 12"/>
+              <path d="M200 200c0 8-5 14-12 14"/><path d="M200 200c-8 0-14-5-14-12"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-float cf-1"><small>Platform</small><strong>TikTok-first</strong></div>
+        <div class="card-float cf-2"><small>Cadence</small><strong>Weekly reporting</strong></div>
+        <div class="card-float cf-3">
+          <span class="avatars"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></span>
+          <strong style="font-size:12.5px;font-weight:600">Local creators, briefed in Japanese</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <p>Where our campaigns run</p>
+      <div class="platforms"><span>TikTok</span><span>Instagram Reels</span><span>YouTube Shorts</span><span>X</span></div>
+    </div>
+  </div>
+
+  <!-- WHY JAPAN -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="kicker">Why Japan is different</div>
+        <h2>A big market that doesn't respond to global playbooks.</h2>
+        <p class="lede">Japan is one of the largest consumer app markets in the world, and one of the hardest to reach with the same creative and channels that worked elsewhere. Three things decide whether your launch lands.</p>
+      </div>
+      <div class="cards-3">
+        <article class="why-card" data-reveal>
+          <div class="num">01</div>
+          <h3>Ads don't travel</h3>
+          <p>Japanese users discover apps inside the feed, not on a landing page. Creative written in English, or translated word-for-word, reads as an ad and gets scrolled past. It has to feel like something a Japanese person made for their own audience.</p>
+        </article>
+        <article class="why-card" data-reveal>
+          <div class="num">02</div>
+          <h3>Creators are the channel</h3>
+          <p>Reach comes from many small, credible creators posting honestly — not one big campaign. That means sourcing the right people in your category, briefing them properly, and managing dozens of relationships on a schedule.</p>
+        </article>
+        <article class="why-card" data-reveal>
+          <div class="num">03</div>
+          <h3>Trust is earned locally</h3>
+          <p>Japanese users check who is behind an app and whether someone will answer them. A local team, replying in Japanese during JST hours, changes how your app is perceived before a single view is counted.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="kicker">What we do</div>
+        <h2>One team for creators, creative and measurement.</h2>
+        <p class="lede">SpinSpread runs the whole loop: find the creators, write the briefs, get the posts live, and show you what worked. You keep the product; we handle the Japanese side.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc" data-reveal>
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
+          <h3>Creator sourcing &amp; seeding</h3>
+          <p>We find and vet Japanese creators in your category across TikTok, Reels and Shorts, reach out in Japanese, handle the logistics, and run the posting calendar so nothing stalls.</p>
+          <div class="tags"><span>TikTok</span><span>Reels</span><span>Shorts</span><span>Micro &amp; mid-tier</span></div>
+        </article>
+        <article class="svc" data-reveal>
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19h16"/><path d="M6 15V9"/><path d="M11 15V5"/><path d="M16 15v-4"/><path d="M21 15V7"/></svg></div>
+          <h3>Japan-first creative</h3>
+          <p>Briefs written for how Japanese viewers actually watch: the hook in the first second, local trends and phrasing, subtitles and voice that don't read as translated. Concepts are shaped per creator, not copied across the roster.</p>
+          <div class="tags"><span>Hooks</span><span>Local trends</span><span>Subtitles</span><span>Native copy</span></div>
+        </article>
+        <article class="svc" data-reveal>
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="10" r="2.4"/><path d="M15.5 19c0-2 1-3.4 2.5-3.4S21 17 21 19"/></svg></div>
+          <h3>UGC ambassador programs</h3>
+          <p>A standing roster of creators posting on a monthly cadence in exchange for product or a fee — with usage rights agreed up front, so you can run their content as paid ads and keep the best posts working.</p>
+          <div class="tags"><span>Roster building</span><span>Monthly cadence</span><span>Usage rights</span><span>Whitelisting</span></div>
+        </article>
+        <article class="svc" data-reveal>
+          <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/></svg></div>
+          <h3>Measurement &amp; reporting</h3>
+          <p>Tracked links, per-creator performance, and the signals that matter on each platform — views, saves, shares, comments, installs. One weekly report in English you can read in five minutes, plus a call when a decision is needed.</p>
+          <div class="tags"><span>Tracked links</span><span>Per-creator data</span><span>Weekly report</span><span>Monthly review</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="kicker">How we work</div>
+        <h2>From first call to first wave in a few weeks.</h2>
+        <p class="lede">A fixed shape, so you know what happens next and when. After the funnel and the goals are clear, we plan, launch a first wave, and scale what performs.</p>
+      </div>
+      <div class="steps">
+        <div class="step" data-reveal>
+          <div class="n">Step 01</div>
+          <h3>Intro call</h3>
+          <p>Your app, the Japan numbers you have today, the goal for the next quarter, and whether TikTok is the right first channel.</p>
+          <span class="when">30 minutes</span>
+        </div>
+        <div class="step" data-reveal>
+          <div class="n">Step 02</div>
+          <h3>Plan</h3>
+          <p>Creator profile, platform mix, content angles, budget split and the KPIs we will report against — written down before anything is spent.</p>
+          <span class="when">Week 1</span>
+        </div>
+        <div class="step" data-reveal>
+          <div class="n">Step 03</div>
+          <h3>Launch sprint</h3>
+          <p>Seed the first creators, publish the first wave of posts, and iterate weekly on hooks and formats based on what the data shows.</p>
+          <span class="when">Weeks 2–6</span>
+        </div>
+        <div class="step" data-reveal>
+          <div class="n">Step 04</div>
+          <h3>Scale</h3>
+          <p>Double down on creators and formats that convert, expand the roster, and fold the best UGC into your paid acquisition.</p>
+          <span class="when">Ongoing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section id="deliverables">
+    <div class="wrap split">
+      <div data-reveal>
+        <div class="kicker">What you get</div>
+        <h2>Everything a Japan launch needs, in one place.</h2>
+        <p class="lede" style="margin-bottom:30px">No account you have to manage, no freelancers to chase. One team that reports to you in English and works in Japanese.</p>
+        <ul class="check-list">
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>A vetted creator roster for your category, with contacts and agreed terms</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Bilingual creative briefs and Japan-market scripts for every post</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>A posting calendar you can see at any time</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>Usage rights for the content, so it can run as paid media</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>A weekly performance report and a monthly planning review</li>
+          <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>A Japanese-speaking contact who answers during Tokyo hours</li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal>
+        <h3>Working with us</h3>
+        <p>Engagements start with a scoped program — a defined number of creators and posts, a fixed monthly retainer, and a clear reporting rhythm.</p>
+        <dl class="kv">
+          <div><dt>First reply</dt><dd>Within one business day</dd></div>
+          <div><dt>Intro call</dt><dd>30 minutes, in English or Japanese</dd></div>
+          <div><dt>Typical start</dt><dd>1–2 weeks after scope is agreed</dd></div>
+          <div><dt>Contract</dt><dd>Monthly, cancel with 30 days' notice</dd></div>
+          <div><dt>Reporting</dt><dd>Weekly, in English</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="portrait" aria-hidden="true">
+        <svg class="big-mark" viewBox="0 0 64 64" fill="none" stroke="#12141a" stroke-width="3.4" stroke-linecap="round">
+          <path d="M32 32c0-13 8-23 20-23"/><path d="M32 32c13 0 23 8 23 20"/>
+          <path d="M32 32c0 13-8 23-20 23"/><path d="M32 32c-13 0-23-8-23-20"/>
+          <circle cx="32" cy="32" r="7" fill="#ff4d2e" stroke="none"/>
+        </svg>
+        <span class="label">Tokyo · Minato-ku</span>
+      </div>
+      <div data-reveal>
+        <div class="kicker">About us</div>
+        <h2>Built in Tokyo by people who work the local market daily.</h2>
+        <p class="lede">SpinSpread is the Japan growth studio of <strong>lemmy Inc.</strong>, a company based in Minato-ku, Tokyo. We work with overseas consumer apps on the part that is hardest to do from abroad: reaching Japanese users through the creators they already trust, in the language they actually speak.</p>
+        <p class="lede">We are a small team by design. The people who plan your program are the people who brief the creators — there is no layer between your questions and the work.</p>
+        <dl class="kv" style="margin-top:34px;padding-top:26px;border-top:1px solid var(--line)">
+          <div><dt>Company</dt><dd>lemmy Inc.</dd></div>
+          <div><dt>Representative</dt><dd>Yusuke Ikuta</dd></div>
+          <div><dt>Office</dt><dd>Minato-ku, Tokyo, Japan</dd></div>
+          <div><dt>Languages</dt><dd>Japanese, English</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="kicker">Questions</div>
+        <h2>Before you write to us.</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>Our app has no presence in Japan yet. Can you still start?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Yes — that is the usual starting point. We can launch with a localized store listing and a first wave of creators, then decide whether paid media or a broader ambassador roster is worth it after the first weeks of data.</p>
+        </details>
+        <details>
+          <summary>Who writes the Japanese copy and the scripts?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Our team writes the briefs and scripts in Japanese with native review, and each creator adapts them to their own voice. That balance keeps the message accurate without sounding like an advertisement.</p>
+        </details>
+        <details>
+          <summary>Do you guarantee downloads or a CPI?<span class="plus" aria-hidden="true"></span></summary>
+          <p>No. Anyone promising a fixed install number before seeing your app, your category and your price is guessing. What we commit to is a defined program — a set number of creators and posts, weekly reporting, and honest recommendations when a channel is not working.</p>
+        </details>
+        <details>
+          <summary>How involved do we need to be?<span class="plus" aria-hidden="true"></span></summary>
+          <p>About one hour a week: approving the plan, answering questions about the product, and joining the review call. Everything else — outreach, briefing, scheduling, chasing, reporting — sits with us.</p>
+        </details>
+        <details>
+          <summary>Can you work with our existing agency or in-house team?<span class="plus" aria-hidden="true"></span></summary>
+          <p>Yes. Some clients keep global creative and media in-house and use us only for the Japanese creator side. We can also work alongside an existing agency as long as the roles are clear from the start.</p>
+        </details>
+        <details>
+          <summary>What does it cost?<span class="plus" aria-hidden="true"></span></summary>
+          <p>It depends on the number of creators, the content volume and whether you want us to handle the creator fees. We propose a scoped monthly program with a single number after the intro call, and there are no setup fees.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap contact-in">
+      <div data-reveal>
+        <div class="kicker" style="color:#ff8a70">Contact</div>
+        <h2>Tell us about your app.</h2>
+        <p>Send a short note — what the app does, where you are today in Japan, and what you want the next three months to look like. We reply within one business day.</p>
+        <p style="font-size:15px">Prefer a call? Send a time that works for you and we will confirm in your timezone.</p>
+      </div>
+      <div class="contact-card" data-reveal>
+        <h3>Direct email</h3>
+        <a class="mail" href="mailto:ikuta.ysk@lemmyinc.com?subject=Japan%20growth%20%E2%80%94%20SpinSpread">
+          ikuta.ysk@lemmyinc.com
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="mail" href="mailto:ava@spinspread.com?subject=Japan%20growth%20%E2%80%94%20SpinSpread">
+          ava@spinspread.com
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+        <a class="btn btn-accent" href="mailto:ikuta.ysk@lemmyinc.com?subject=SpinSpread%20%E2%80%94%20intro%20call&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20talk%20about%20growing%20our%20app%20in%20Japan.%0A%0AApp%3A%20%0AJapan%20status%3A%20%0ACurrent%20goal%3A%20">Start an intro call</a>
+        <p class="note">lemmy Inc. · Minato-ku, Tokyo, Japan · Replies in JST (UTC+9)</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#ff4d2e" stroke-width="5" stroke-linecap="round">
+          <path d="M32 32c0-9 6-16 14-16"/><path d="M32 32c9 0 16 6 16 14"/>
+          <path d="M32 32c0 9-6 16-14 16"/><path d="M32 32c-9 0-16-6-16-14"/>
+          <circle cx="32" cy="32" r="6" fill="#ff4d2e" stroke="none"/>
+        </svg>
+        SpinSpread
+      </a>
+      <small>Japan growth studio for consumer apps.<br>Operated by lemmy Inc., Minato-ku, Tokyo, Japan.<br>Representative: Yusuke Ikuta<br>© 2026 lemmy Inc.</small>
+    </div>
+    <div class="links">
+      <a href="#services">What we do</a>
+      <a href="#how">How we work</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:ikuta.ysk@lemmyinc.com">ikuta.ysk@lemmyinc.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header=document.querySelector('header.site');
+  var onScroll=function(){header.classList.toggle('scrolled',window.scrollY>8)};
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  var btn=document.getElementById('menubtn'),links=document.getElementById('navlinks');
+  if(btn&&links){
+    btn.addEventListener('click',function(){
+      var open=links.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+    });
+    links.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  var els=document.querySelectorAll('[data-reveal]');
+  if(!('IntersectionObserver'in window)){els.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(el,i){el.style.transitionDelay=(Math.min(i,4)*40)+'ms';io.observe(el)});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"SpinSpread",
+  "url":"https://spinspread.com/",
+  "description":"Japan growth studio for consumer apps: TikTok and UGC growth, creator sourcing, Japan-first creative and managed ambassador programs.",
+  "parentOrganization":{"@type":"Organization","name":"lemmy Inc.","address":{"@type":"PostalAddress","addressLocality":"Minato-ku","addressRegion":"Tokyo","addressCountry":"JP"}},
+  "employee":{"@type":"Person","name":"Yusuke Ikuta","jobTitle":"Representative"},
+  "email":"ikuta.ysk@lemmyinc.com",
+  "address":{"@type":"PostalAddress","addressLocality":"Minato-ku","addressRegion":"Tokyo","addressCountry":"JP"}
+}
+</script>
+</body>
+</html>
